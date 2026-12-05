@@ -623,3 +623,30 @@ html, body, #root { height: 100%; height: 100dvh; width: 100%; overflow: hidden;
 .combat .arena.arrive { animation: fadein .35s ease-out; }
 .dice-zone { min-height: 200px; }
 .fighter img, .enemy-card { backface-visibility: hidden; will-change: transform; }
+
+/* ===== 지도 층 분리 (깜빡임 근본 수정) =====
+   카메라 = HTML 래퍼 transform (GPU 합성) · 타일 층은 정적 · 애니메이션은 가벼운 층에만 */
+.cam-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 0; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; }
+.cam-layer.rr { will-change: auto; }
+.cam-layer.cam-anim { transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
+.cam-layer > .map-svg { position: absolute; display: block; overflow: visible; pointer-events: none; }
+.map-amb { mix-blend-mode: soft-light; }
+.map-amb .ambient { mix-blend-mode: normal; }
+.map-hit .hit { fill: transparent; pointer-events: all; cursor: pointer; }
+/* 층 단위 숨쉬기 (원래 도형별 fill-opacity 애니메이션과 같은 범위·주기) */
+.map-amb .ambient { animation: none; }
+.amb-forest { } .map-amb .amb-forest, .map-amb .amb-plains { fill-opacity: .25; }
+.map-amb .amb-swamp, .map-amb .amb-river, .map-amb .amb-sanctuary { fill-opacity: .3; }
+.map-amb .amb-mountain { fill-opacity: .22; }
+.amb-layer-forest { animation: ambpulse 5s ease-in-out infinite; --lo: .2; }
+.amb-layer-plains { animation: ambpulse 7s ease-in-out infinite; --lo: .2; }
+.amb-layer-swamp { animation: ambpulse 3.2s ease-in-out infinite; --lo: .27; }
+.amb-layer-river { animation: ambpulse 2.4s ease-in-out infinite; --lo: .27; }
+.amb-layer-sanctuary { animation: ambpulse 4s ease-in-out infinite; --lo: .27; }
+.amb-layer-mountain { animation: ambpulse 6s ease-in-out infinite; --lo: .09; }
+@keyframes ambpulse { 0%, 100% { opacity: var(--lo); } 50% { opacity: 1; } }
+.map-glow .legal-glow, .map-sanct .sanct-live { animation: none; }
+.map-glow { animation: layerglow 1.4s ease-in-out infinite; }
+.map-sanct { animation: layerglow 1s ease-in-out infinite; }
+@keyframes layerglow { 50% { opacity: .45; } }
+.q-low .map-amb { display: none; }
