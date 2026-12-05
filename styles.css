@@ -176,7 +176,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* 전투 */
 .combat { background: radial-gradient(ellipse at center, #2a1a10ee, #000e); }
-.combat.boss { background: radial-gradient(ellipse at center, #4a0f08ee, #000f); animation: fadein .25s, bossflash 1.2s; }
+.combat.boss { background: radial-gradient(ellipse at center, #4a0f08ee, #000f); } /* 예전: 이름이 겹친 bossflash 때문에 검정→3배 밝기 번쩍임 */
 @keyframes bossflash { 0% { filter: brightness(3); } 100% { filter: none; } }
 .arena { width: min(980px, 98vw); text-align: center; }
 .arena-head { font-family: var(--serif); color: var(--gold); letter-spacing: .2em; margin-bottom: 6px; } .sup { color: #9fe3a8; }
@@ -305,7 +305,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .arena { transition: transform .5s ease-out; }
 .found-flash { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 5; animation: foundbg .65s forwards; }
 .found-flash span { font-family: var(--serif); font-size: clamp(30px, 6vw, 64px); font-weight: 900; color: #ffe2a0; text-shadow: 0 0 20px #ff7a3a, 0 4px 0 #000; animation: foundtxt .65s forwards; }
-@keyframes foundbg { 0% { background: #fff6; } 30% { background: #0000; } }
+@keyframes foundbg { 0% { background: #0000; } 100% { background: #0000; } } /* 흰색 배경 번쩍임 제거 */
 @keyframes foundtxt { 0% { transform: scale(2.4); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 80% { opacity: 1; } 100% { transform: scale(.9); opacity: 0; } }
 .enemy.hidden { visibility: hidden; }
 .enemy.summoned .enemy-card { animation: summon .75s cubic-bezier(.2, 1.3, .4, 1) both; }
@@ -314,7 +314,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .enemy.fx-slash .enemy-card { animation: hurt .5s .2s; }
 @keyframes hurt { 0% { transform: none; } 20% { transform: translateX(22px) rotate(4deg); filter: brightness(3) saturate(0); } 50% { transform: translateX(-10px); filter: brightness(1.4); } 100% { transform: none; } }
 .enemy.fx-die .enemy-card { animation: diefall .6s forwards ease-in; }
-@keyframes diefall { 0% { transform: none; filter: brightness(2); } 30% { transform: rotate(-6deg) scale(1.05); filter: brightness(2.5) saturate(0); } 100% { transform: rotate(16deg) translateY(30px) scale(.85); opacity: 0; filter: brightness(.3) blur(2px); } }
+@keyframes diefall { 0% { transform: none; filter: brightness(1.3); } 30% { transform: rotate(-6deg) scale(1.05); filter: brightness(1.4) saturate(.6); } 100% { transform: rotate(16deg) translateY(30px) scale(.85); opacity: 0; filter: brightness(.3) blur(2px); } }
 .slash { position: absolute; left: 0; right: 0; top: 10%; height: 70%; pointer-events: none; background: linear-gradient(115deg, transparent 44%, #fff 48%, #ffe6a0 50%, #fff 52%, transparent 56%); mix-blend-mode: screen; animation: slashcut .4s .12s both; filter: drop-shadow(0 0 10px #ffd25a); }
 @keyframes slashcut { 0% { clip-path: inset(0 100% 0 0); opacity: 1; } 60% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
 .fighter { position: relative; }
@@ -333,7 +333,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* 보스 */
 .boss-intro { background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--tint) 80%, #000) 0%, #000 70%); flex-direction: column; animation: bossflash 2.3s both; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-@keyframes bossflash { 0% { background-color: #000; filter: brightness(0); } 25% { filter: brightness(0.6); } 32% { filter: brightness(3); } 40% { filter: brightness(1); } 100% { filter: brightness(1); } }
+@keyframes bossflash { 0% { filter: brightness(.35); } 25% { filter: brightness(.7); } 32% { filter: brightness(1.35); } 45% { filter: brightness(1); } 100% { filter: brightness(1); } }
 .cracks { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cracks path { fill: none; stroke: #ff7a2a; stroke-width: .6; filter: drop-shadow(0 0 2px #ff3a00); stroke-dasharray: 120; stroke-dashoffset: 120; animation: crack .5s .7s forwards; }
 @keyframes crack { to { stroke-dashoffset: 0; } }
@@ -613,3 +613,13 @@ html, body, #root { height: 100%; height: 100dvh; width: 100%; overflow: hidden;
 .big-call.crit { font-size: clamp(38px, 12vw, 80px); color: #ffe25a; text-shadow: 0 0 24px #ff3a1a, 0 4px 0 #7a1010; }
 @keyframes bigcall { 0% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; } 18% { transform: translate(-50%, -50%) scale(.95); opacity: 1; } 30% { transform: translate(-50%, -50%) scale(1.05); } 80% { opacity: 1; } 100% { transform: translate(-50%, -60%) scale(1); opacity: 0; } }
 @media (max-height: 520px) { .btn.guard-btn { min-height: 54px; font-size: 20px; } .target-mark { width: min(110px, 22vw); } }
+
+/* ===== 전환 정리: 부드러운 페이드로 통일, 레이아웃 흔들림 방지 ===== */
+.modal.combat { animation: fadein .3s ease-out; }
+.modal.combat.closing { animation: fadeout .32s ease-in forwards; pointer-events: none; }
+@keyframes fadeout { to { opacity: 0; } }
+.combat .boss-intro { position: absolute; inset: 0; z-index: 6; animation: bossflash 2.3s both; }
+.combat .arena.hold { visibility: hidden; }
+.combat .arena.arrive { animation: fadein .35s ease-out; }
+.dice-zone { min-height: 200px; }
+.fighter img, .enemy-card { backface-visibility: hidden; will-change: transform; }

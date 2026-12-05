@@ -1,0 +1,70 @@
+{
+ "dice_drop": {
+  "ms": 92,
+  "peak_db": -2
+ },
+ "dice_hit1": {
+  "ms": 56,
+  "peak_db": -4
+ },
+ "dice_hit2": {
+  "ms": 64,
+  "peak_db": -4
+ },
+ "dice_hit3": {
+  "ms": 46,
+  "peak_db": -4
+ },
+ "dice_tick": {
+  "ms": 70,
+  "peak_db": -9
+ },
+ "dice_stop": {
+  "ms": 70,
+  "peak_db": -6
+ },
+ "dice_result": {
+  "ms": 148,
+  "peak_db": -10
+ },
+ "battle_start": {
+  "ms": 750,
+  "peak_db": -2
+ },
+ "boss_start": {
+  "ms": 1250,
+  "peak_db": -1.5
+ },
+ "monster_die": {
+  "ms": 697,
+  "peak_db": -4
+ },
+ "battle_win": {
+  "ms": 542,
+  "peak_db": -6
+ },
+ "sword1": {
+  "ms": 533,
+  "peak_db": -1
+ },
+ "sword2": {
+  "ms": 249,
+  "peak_db": -1
+ },
+ "sword3": {
+  "ms": 302,
+  "peak_db": -1
+ },
+ "punch": {
+  "ms": 187,
+  "peak_db": -1
+ },
+ "grunt": {
+  "ms": 230,
+  "peak_db": -1
+ },
+ "click": {
+  "ms": 142,
+  "peak_db": -1
+ }
+}
