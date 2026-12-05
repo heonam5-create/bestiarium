@@ -567,3 +567,10 @@ html, body, #root { height: 100%; height: 100dvh; width: 100%; overflow: hidden;
 .btn.kakao small { color: #5a4600; }
 .share-toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 99; background: #000d; color: #fff; padding: 10px 16px; border-radius: 20px; font-size: 14px; max-width: 90vw; text-align: center; word-break: break-all; animation: fadein .2s; }
 @media (max-height: 520px) { .guide-card { max-height: 92dvh; padding: 8px 10px; } .gd-step p { font-size: 12.5px; } }
+
+/* ===== 걷기 · 달리기 발 동작 (발 닿는 순간 = 애니메이션 시작/반복 경계 → 발소리) ===== */
+.pawn-gait { transform-box: fill-box; transform-origin: 50% 100%; }
+.pawn-gait.walk { animation: gaitwalk .3s ease-in-out .02s 2; }
+.pawn-gait.run { animation: gaitrun .155s ease-in-out .02s 4; }
+@keyframes gaitwalk { 0% { transform: translateY(0) rotate(0) scaleY(.97); } 50% { transform: translateY(-8px) rotate(-3deg) scaleY(1.02); } 100% { transform: translateY(0) rotate(0) scaleY(.97); } }
+@keyframes gaitrun { 0% { transform: translateY(0) rotate(0) scaleY(.96); } 50% { transform: translateY(-10px) rotate(-3deg) scaleY(1.03); } 100% { transform: translateY(0) rotate(0) scaleY(.96); } }
