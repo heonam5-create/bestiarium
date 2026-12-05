@@ -650,3 +650,16 @@ html, body, #root { height: 100%; height: 100dvh; width: 100%; overflow: hidden;
 .map-sanct { animation: layerglow 1s ease-in-out infinite; }
 @keyframes layerglow { 50% { opacity: .45; } }
 .q-low .map-amb { display: none; }
+
+/* ===== 지도 '깜빡깜빡' 제거 =====
+   화면 대부분을 덮는 이동 가능 칸 빛 테두리(1.4초)와 지형 분위기 층(2.4~7초)이 밝아졌다 어두워지기를 반복해
+   가만히 있어도 화면 전체가 미세하게 깜빡이는 것처럼 보였음 → 고정된 밝기로 (평균 밝기 유지) */
+.map-glow { animation: none; opacity: .85; }
+.amb-layer-forest, .amb-layer-plains, .amb-layer-swamp, .amb-layer-river, .amb-layer-sanctuary, .amb-layer-mountain { animation: none; }
+.amb-layer-forest, .amb-layer-plains { opacity: .6; }
+.amb-layer-swamp, .amb-layer-river, .amb-layer-sanctuary { opacity: .63; }
+.amb-layer-mountain { opacity: .55; }
+/* 공개된 성역 경고는 남기되 천천히·약하게 */
+.map-sanct { animation: sanctbreath 2.6s ease-in-out infinite; }
+@keyframes sanctbreath { 50% { opacity: .7; } }
+.fog { mix-blend-mode: normal; opacity: .8; } .fog2 { opacity: .55; }
